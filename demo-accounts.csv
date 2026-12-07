@@ -1,0 +1,7 @@
+SamAccountName,Enabled,accountExpires
+demo.ext01,True,134405568000000000
+demo.ext02,True,134415072000000000
+demo.ext03,True,134431488000000000
+demo.ext04,True,134432352000000000
+demo.ext05,True,0
+demo.ext06,False,9223372036854775807

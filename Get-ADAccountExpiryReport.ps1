@@ -24,7 +24,7 @@ function New-ExpiryReportRow {
     param([string]$Name, $Account, [datetime]$ReviewTime, [datetime]$WindowEnd)
 
     $enabled = $null
-    $expires = $null
+    $expiresUtc = $null
     $finding = 'LookupFailed'
 
     if ($null -ne $Account) {
@@ -42,6 +42,7 @@ function New-ExpiryReportRow {
                 }
                 else {
                     $expires = [datetime]::FromFileTimeUtc($fileTime)
+                    $expiresUtc = $expires.ToString('o')
                     if ($expires -le $ReviewTime) {
                         $finding = 'Expired'
                     }
@@ -62,7 +63,7 @@ function New-ExpiryReportRow {
     [pscustomobject]@{
         SamAccountName = $Name
         Enabled        = $enabled
-        ExpiresUtc     = if ($null -ne $expires) { $expires.ToString('o') }
+        ExpiresUtc     = $expiresUtc
         Finding        = $finding
         AsOfUtc        = $ReviewTime.ToString('o')
     }
